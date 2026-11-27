@@ -20,6 +20,15 @@
 
 ---
 
+> [!NOTE]
+> **🇬🇧 In English: MicroPython on ESP32.** A course book of 19 chapters in one Jupyter notebook, plus 4 lab works, on programming the ESP32 in MicroPython, taught in Ukrainian at Chernihiv Polytechnic National University by Bohdan Pakhaliuk, PhD.
+>
+> **Topics:** GPIO and timers, interrupts, ADC and PWM, UART, I2C, SPI, I2S, OneWire and DHT sensors, Wi-Fi, Bluetooth Low Energy and asyncio.
+>
+> **Inside:** wiring diagrams drawn with SchemDraw, protocol timing diagrams, MicroPython examples in every chapter, and lab works with about 10 exercises each, run on a real board or in the Wokwi simulator.
+>
+> Read the course book in your browser with the **Binder** or **Colab** badge above, or download the **PDF** versions from the [latest release](https://github.com/vim4all/Lectures_MicroPython_for_ESP32/releases/latest). The lab code runs on an ESP32 board (or in Wokwi) through `jupyter_micropython_kernel`, as each lab explains. The notebooks are free to reuse under [CC BY 4.0](LICENSE).
+
 **Викладач:** Пахалюк Богдан Петрович, доктор філософії
 
 **Дисципліна:** Застосування скриптових мов програмування у телекомунікаційних системах — частина «MicroPython на ESP32»

@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use these materials, please cite them as below."
+type: software
+title: "MicroPython на ESP32 (MicroPython on ESP32)"
+abstract: "A course book of 19 chapters in one Jupyter notebook, plus 4 lab works, on programming the ESP32 in MicroPython, in Ukrainian. Topics: GPIO and timers, interrupts, ADC and PWM, UART, I2C, SPI, I2S, OneWire and DHT sensors, Wi-Fi, Bluetooth Low Energy and asyncio."
+authors:
+  - family-names: Pakhaliuk
+    given-names: Bohdan
+    orcid: "https://orcid.org/0000-0002-2303-5084"
+    affiliation: "Chernihiv Polytechnic National University"
+version: v1.0.0
+date-released: "2026-09-17"
+license: CC-BY-4.0
+repository-code: "https://github.com/vim4all/Lectures_MicroPython_for_ESP32"
+keywords:
+  - "MicroPython"
+  - "ESP32"
+  - "embedded"
+  - "IoT"
+  - "I2C"
+  - "SPI"
+  - "UART"
+  - "Wi-Fi"
+  - "BLE"
+  - "Jupyter"
+  - "Ukrainian"
