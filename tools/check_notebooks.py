@@ -1,6 +1,8 @@
 """Check the course notebooks.
 
-1. Every notebook is valid nbformat; lab notebooks keep the MicroPython kernelspec.
+1. Every notebook is valid nbformat; lab notebooks keep the MicroPython kernelspec, every internal link
+   ``[..](#anchor)`` in a lab points to an existing ``<a class="anchor" id="anchor">``, no anchor id is
+   used twice, and every link to another notebook or Markdown file points to an existing file.
 2. Lecture book conventions (see the PDF export in tools/regenerate_pdfs.py):
    * every ``##``/``###`` heading inside a chapter ends with ``{-}`` (otherwise LaTeX numbers it twice);
    * every ``\\begin{selfcheckbox}`` raw-LaTeX cell is closed by an ``\\end{selfcheckbox}`` cell;
@@ -30,7 +32,15 @@ LABS = sorted(ROOT.glob("Lab_work_*.ipynb"))
 
 def check_lab(nb):
     ks = nb.metadata.get("kernelspec", {})
-    return [] if ks.get("language") == "micropython" else [f"kernelspec is {ks.get('name')!r}, expected micropython"]
+    problems = [] if ks.get("language") == "micropython" else [f"kernelspec is {ks.get('name')!r}, expected micropython"]
+    text = "\n".join(c.source for c in nb.cells if c.cell_type == "markdown")
+    anchors = re.findall(r'<a class="anchor" id="([^"]+)"', text)
+    links = set(re.findall(r"\]\(#([^)]+)\)", text))
+    problems += [f"broken link #{l}" for l in sorted(links - set(anchors))]
+    problems += [f"duplicate anchor #{a}" for a in sorted({a for a in anchors if anchors.count(a) > 1})]
+    problems += [f"broken link {f}" for f in sorted(set(re.findall(r"\]\(([^)#:]+\.(?:ipynb|md))\)", text)))
+                 if not (ROOT / f).exists()]
+    return problems
 
 
 def check_lecture(nb):
@@ -66,7 +76,8 @@ def execute(nb, inplace):
     from nbclient.exceptions import CellExecutionError
 
     client = NotebookClient(nb, timeout=600, kernel_name=os.environ.get("CHECK_KERNEL", "python3"),
-                            resources={"metadata": {"path": str(ROOT)}})
+                            resources={"metadata": {"path": str(ROOT)}},
+                            record_timing=False)   # no per-cell timestamps in the saved book
     try:
         client.execute()
     except CellExecutionError as e:
@@ -108,6 +119,8 @@ def main():
             problems += check_lab(nb)
         for p in problems:
             print(f"FAIL {path.name}: {p}")
+            if os.environ.get("GITHUB_ACTIONS"):   # shown on the run page (and in the API) without opening the log
+                print(f"::error title={path.name}::{p}".replace("%", "%25").replace("\r", "%0D"), flush=True)
         failed |= bool(problems)
         if not problems:
             print(f"OK   {path.name}")

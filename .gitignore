@@ -1,22 +1,27 @@
-# Compiled PDFs are published as GitHub Release assets (tools/regenerate_pdfs.py), not tracked in git
-pdf/
-*.pdf
-
 # Jupyter
 .ipynb_checkpoints/
-
-# Local Claude Code / assistant config and instructions - not part of the course material
-CLAUDE.md
-.claude/
-
-# Local scratch / admin files not part of the lecture deliverables
-1.txt
-Moodle.txt
 
 # Python
 __pycache__/
 *.pyc
 
+# Local scratch and assistant config - not part of the course material
+temp/
+.claude/
+
 # OS cruft
 .DS_Store
 Thumbs.db
+
+# Compiled PDFs are published as GitHub Release assets (tools/regenerate_pdfs.py), not tracked in git
+pdf/
+*.pdf
+
+# Repo-specific local files
+CLAUDE.md
+1.txt
+Moodle.txt
+
+# Local copies of the workflow files (the real ones live in .github/workflows/)
+/notebooks.yml
+/release-pdfs.yml
