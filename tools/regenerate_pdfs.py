@@ -390,6 +390,7 @@ def make_exporter(template_base: Path):
     c.PDFExporter.template_file = TEMPLATE_ENTRY
     c.TagRemovePreprocessor.enabled = True
     c.TagRemovePreprocessor.remove_input_tags = {"remove_input"}
+    c.TagRemovePreprocessor.remove_cell_tags = {"remove_cell"}          # e.g. the Binder/Colab launch buttons
     exporter = PDFExporter(config=c)
     exporter.register_preprocessor(f"{PREPROCESSOR_MODULE}.{PREPROCESSOR_CLASS}", enabled=True)
     return exporter
