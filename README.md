@@ -184,6 +184,17 @@ tools/regenerate_pdfs.py                експорт зошитів у PDF
 
 </details>
 
+## 🎓 Інші курси
+
+- [Основи радіоелектроніки](https://github.com/vim4all/Lectures_Basics_of_radio_electronics_in_Ukrainian)
+- [Схемотехніка радіотехнічних пристроїв](https://github.com/vim4all/Lectures_Schematics_of_radio_technical-devices_in_Ukrainian)
+- [Електронні прилади та мікроелектроніка](https://github.com/vim4all/Lectures_Electronic_devices)
+- [Використання онлайн-інструментів на базі Python](https://github.com/vim4all/Jupyter_workshop): воркшоп з інструментів, на яких побудовано конспекти
+
+## 📄 Ліцензія
+
+Матеріали поширюються за ліцензією [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE): їх можна вільно використовувати, змінювати й поширювати з посиланням на автора.
+
 ---
 
 <div align="center">
