@@ -9,6 +9,7 @@
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/vim4all/Lectures_MicroPython_for_ESP32/HEAD?labpath=Lecture_Course_MicroPython_ESP32.ipynb)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vim4all/Lectures_MicroPython_for_ESP32/blob/main/Lecture_Course_MicroPython_ESP32.ipynb)
 [![PDF](https://img.shields.io/badge/PDF-завантажити-B31B1B?logo=adobeacrobatreader&logoColor=white)](https://github.com/vim4all/Lectures_MicroPython_for_ESP32/releases/latest)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25606568.svg)](https://doi.org/10.5281/zenodo.25606568)
 [![Check notebooks](https://github.com/vim4all/Lectures_MicroPython_for_ESP32/actions/workflows/notebooks.yml/badge.svg)](https://github.com/vim4all/Lectures_MicroPython_for_ESP32/actions/workflows/notebooks.yml)
 ![MicroPython](https://img.shields.io/badge/MicroPython-ESP32-2B2728?logo=micropython&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
@@ -190,6 +191,34 @@ tools/regenerate_pdfs.py                експорт зошитів у PDF
 - [Схемотехніка радіотехнічних пристроїв](https://github.com/vim4all/Lectures_Schematics_of_radio_technical-devices_in_Ukrainian)
 - [Електронні прилади та мікроелектроніка](https://github.com/vim4all/Lectures_Electronic_devices)
 - [Використання онлайн-інструментів на базі Python](https://github.com/vim4all/Jupyter_workshop): воркшоп з інструментів, на яких побудовано конспекти
+
+## 📝 Як цитувати
+
+Курс заархівовано в [Zenodo](https://doi.org/10.5281/zenodo.25606568) з DOI, тож на нього можна посилатися в статтях, методичних матеріалах і робочих програмах. DOI 10.5281/zenodo.25606568 завжди веде на найновішу версію.
+
+> Пахалюк Б. П. MicroPython на ESP32 : конспект лекцій і лабораторні роботи. Чернігів : НУ «Чернігівська політехніка», 2026. Zenodo. DOI: [10.5281/zenodo.25606568](https://doi.org/10.5281/zenodo.25606568)
+
+**In English:**
+
+> Pakhaliuk, B. (2026). *MicroPython на ESP32 / MicroPython on ESP32: Jupyter course book and lab works (in Ukrainian)*. Zenodo. [https://doi.org/10.5281/zenodo.25606568](https://doi.org/10.5281/zenodo.25606568)
+
+<details>
+<summary>BibTeX</summary>
+
+```bibtex
+@misc{pakhaliuk2026micropython,
+  author    = {Pakhaliuk, Bohdan},
+  title     = {MicroPython на ESP32 / MicroPython on ESP32: Jupyter course book and lab works (in Ukrainian)},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25606568},
+  url       = {https://doi.org/10.5281/zenodo.25606568}
+}
+```
+
+</details>
+
+Те саме посилання GitHub показує в меню **Cite this repository** праворуч (файл [`CITATION.cff`](CITATION.cff)).
 
 ## 📄 Ліцензія
 
