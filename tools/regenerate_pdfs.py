@@ -28,6 +28,7 @@ Requires xelatex with the fvextra, xurl, mdframed and fancyhdr packages, pandoc 
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import shutil
@@ -400,12 +401,28 @@ def _strip_tags(s: str) -> str:
     return re.sub(r"<[^>]+>", "", s).strip()
 
 
+def prepare_links(nb) -> None:
+    """Cross-references: anchors become LaTeX labels, links inside the notebook stay clickable.
+
+    ``### 4.4. Title <a class="anchor" id="sec-4-4"></a> {-}`` becomes ``### 4.4. Title {#sec-4-4 -}``. Links to other
+    notebooks keep only their text (a PDF cannot open them), ``<code>`` in question headings becomes backticks.
+    """
+    for c in nb.cells:
+        if c.cell_type != "markdown":
+            continue
+        src = re.sub(r'\s*<a class="anchor" id="([^"]+)"></a>(?: \{-\})?',
+                     lambda m: f" {{#{m.group(1)}{' -' if m.group(0).endswith('{-}') else ''}}}", c.source)
+        src = re.sub(r"\[((?:[^\[\]]|\[[^\]]*\])+)\]\((?:Lecture_|Lab_work_)[^):]*\.ipynb(?:#[^)]*)?\)", r"\1", src)
+        c.source = re.sub(r"<summary[^>]*>.*?</summary>",
+                          lambda m: re.sub(r"<code>(.*?)</code>", lambda k: f"`{html.unescape(k.group(1))}`", m.group(0)),
+                          src, flags=re.S)
+
+
 def prepare_lab(nb) -> None:
     """Turns the HTML layout of a lab notebook into plain Markdown that LaTeX can typeset.
 
     The title card (an HTML table) becomes "# Лабораторна робота №N" + "## Тема: …" + the goals list,
-    the contents cell (the PDF has its own headings) and the navigation footer are dropped, and the
-    `<a class="anchor">` tags are removed from the headings.
+    the contents cell (the PDF has its own headings) and the navigation footer are dropped.
     """
     cells = []
     for c in nb.cells:
@@ -422,8 +439,6 @@ def prepare_lab(nb) -> None:
             elif '<div align="center">' in src:          # footer: keep only the signature line
                 src = re.sub(r'<div align="center">.*?</div>', "", src, flags=re.S)
                 c.source = re.sub(r"^\s*---\s*$", "", src, flags=re.M).strip()
-            else:
-                c.source = re.sub(r'\s*<a class="anchor"[^>]*></a>', "", src)
         cells.append(c)
     nb.cells = cells
 
@@ -434,6 +449,7 @@ def export_pdf(exporter, nb_path: Path, out_dir: Path) -> Path:
     nb = nbformat.read(nb_path, as_version=4)
     if nb_path.name.startswith("Lab_work_"):
         prepare_lab(nb)
+    prepare_links(nb)
     body, _ = exporter.from_notebook_node(
         nb, resources={"metadata": {"path": str(nb_path.parent), "name": nb_path.stem}})
     out = out_dir / (nb_path.stem + ".pdf")
