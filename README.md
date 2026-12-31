@@ -9,6 +9,7 @@
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/vim4all/Lectures_MicroPython_for_ESP32/HEAD?labpath=Lecture_Course_MicroPython_ESP32.ipynb)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vim4all/Lectures_MicroPython_for_ESP32/blob/main/Lecture_Course_MicroPython_ESP32.ipynb)
 [![PDF](https://img.shields.io/badge/PDF-завантажити-B31B1B?logo=adobeacrobatreader&logoColor=white)](https://github.com/vim4all/Lectures_MicroPython_for_ESP32/releases/latest)
+[![Відеолекції](https://img.shields.io/badge/Відеолекції-18-FF0000?logo=youtube&logoColor=white)](https://vim4all.github.io/video/micropython/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25606568.svg)](https://doi.org/10.5281/zenodo.25606568)
 [![Check notebooks](https://github.com/vim4all/Lectures_MicroPython_for_ESP32/actions/workflows/notebooks.yml/badge.svg)](https://github.com/vim4all/Lectures_MicroPython_for_ESP32/actions/workflows/notebooks.yml)
 ![MicroPython](https://img.shields.io/badge/MicroPython-ESP32-2B2728?logo=micropython&logoColor=white)
@@ -28,6 +29,8 @@
 >
 > **Inside:** wiring diagrams drawn with SchemDraw, protocol timing diagrams, MicroPython examples in every chapter, and lab works with about 10 exercises each, run on a real board or in the Wokwi simulator.
 >
+> **Video:** [18 video lectures](https://vim4all.github.io/video/micropython/) in Ukrainian, with chapters.
+>
 > Read the course book in your browser with the **Binder** or **Colab** badge above, or download the **PDF** versions from the [latest release](https://github.com/vim4all/Lectures_MicroPython_for_ESP32/releases/latest). The lab code runs on an ESP32 board (or in Wokwi) through `jupyter_micropython_kernel`, as each lab explains. The notebooks are free to reuse under [CC BY 4.0](LICENSE).
 
 **Викладач:** Пахалюк Богдан Петрович, доктор філософії
@@ -40,6 +43,7 @@
 
 Курс складається з **однієї книги-конспекту** (19 розділів в одному Jupyter-зошиті) та **чотирьох лабораторних робіт**.
 
+- 🎬 **[Відеолекції](https://vim4all.github.io/video/micropython/)**: 18 відео з розділами, посилання є і в таблиці змісту нижче
 - 📖 **Теорія** від GPIO і таймерів до шин I2C/SPI/I2S, Wi-Fi, BLE та asyncio — оригінальний матеріал, а не переклад документації
 - 🔌 **Електричні схеми**, побудовані кодом у [SchemDraw](https://schemdraw.readthedocs.io/) з умовними позначеннями за ДСТУ/IEC: підтяжки входів, захист пінів, шини I2C, SPI, OneWire, з'єднання UART
 - 📈 **Часові діаграми** протоколів (UART, I2C, SPI, I2S, OneWire, DHT) з правильними фронтами, бітами й тривалостями
