@@ -85,27 +85,27 @@ flowchart LR
 
 > Конспект — один зошит [`Lecture_Course_MicroPython_ESP32.ipynb`](Lecture_Course_MicroPython_ESP32.ipynb). Відкрийте його на GitHub або запустіть у [Binder](https://mybinder.org/v2/gh/vim4all/Lectures_MicroPython_for_ESP32/HEAD?labpath=Lecture_Course_MicroPython_ESP32.ipynb) чи [Google Colab](https://colab.research.google.com/github/vim4all/Lectures_MicroPython_for_ESP32/blob/main/Lecture_Course_MicroPython_ESP32.ipynb) (без встановлення, у браузері).
 
-| № | Розділ | Ключові питання |
-|:---:|---|---|
-| **01** | Вступ: мікроконтролери, ESP32 та MicroPython | мікроконтролер проти мікрокомп'ютера, архітектура ESP32, прошивка, REPL |
-| **02** | Керування платою та файлова система | boot.py і main.py, розділи flash, копіювання файлів, знос flash |
-| **03** | Піни та GPIO | обмеження пінів, підтяжки PULL_UP/PULL_DOWN, переривання, PCNT, захист входів, брязкіт |
-| **04** | Час, таймери та керування живленням | ticks_ms і ticks_diff, machine.Timer, WDT, light і deep sleep |
-| **05** | Аналогові інтерфейси: ADC, DAC, PWM | дискретизація й квантування, ШІМ, RC-фільтр, калібрування, теорема Котельникова |
-| **06** | UART | кадр, парність, швидкість, з'єднання TX/RX, протокол з контрольною сумою |
-| **07** | Шина I2C | START/STOP і ACK, резистори підтяжки, діагностика, мультиплексор, clock stretching |
-| **08** | Шина SPI | CS, MOSI/MISO, режими CPOL/CPHA, кілька пристроїв на шині, JEDEC ID |
-| **09** | Шина I2S та цифровий звук | BCK/WS/SD, DMA і буфери, формати вибірок, мікрофон |
-| **10** | RMT, OneWire, адресні світлодіоди, ємнісні дотики | DS18B20, RESET/PRESENCE, кодування біт WS2812, touch-піни |
-| **11** | Давачі DHT і зовнішні бібліотеки | протокол DHT, контрольна сума, встановлення драйверів, I2C-давачі |
-| **12** | SD-картки та зберігання даних | SPI і монтування, файлові системи, ротація логів |
-| **13** | Реальний час: RTC | вбудований RTC, DS3231, NTP, RTC-пам'ять під час сну |
-| **14** | Wi-Fi, мережа та WebREPL | STA і AP, HTTP, WebREPL, безпека, MQTT, вебсервер |
-| **15** | Прямий доступ до регістрів | machine.mem32, GPIO_OUT_REG, рівні абстракції, factory reset |
-| **16** | Асинхронне програмування (asyncio) | корутини, цикл подій, життєвий цикл задачі, gather і скасування |
-| **17** | Bluetooth Low Energy | GATT, сервіси й характеристики, notify, реклама, сканування |
-| **18** | Налагодження та надійність коду | traceback, ієрархія винятків, логування, WDT, assert |
-| **19** | Підсумки, глосарій і література | карта курсу, терміни, куди рухатись далі |
+| № | Розділ | Ключові питання | Відео |
+|:---:|---|---|:---:|
+| **01** | Вступ: мікроконтролери, ESP32 та MicroPython | мікроконтролер проти мікрокомп'ютера, архітектура ESP32, прошивка, REPL | [🎬](https://vim4all.github.io/video/micropython/01/) |
+| **02** | Керування платою та файлова система | boot.py і main.py, розділи flash, копіювання файлів, знос flash | [🎬](https://vim4all.github.io/video/micropython/02/) |
+| **03** | Піни та GPIO | обмеження пінів, підтяжки PULL_UP/PULL_DOWN, переривання, PCNT, захист входів, брязкіт | [🎬](https://vim4all.github.io/video/micropython/03/) |
+| **04** | Час, таймери та керування живленням | ticks_ms і ticks_diff, machine.Timer, WDT, light і deep sleep | [🎬](https://vim4all.github.io/video/micropython/04/) |
+| **05** | Аналогові інтерфейси: ADC, DAC, PWM | дискретизація й квантування, ШІМ, RC-фільтр, калібрування, теорема Котельникова | [🎬](https://vim4all.github.io/video/micropython/05/) |
+| **06** | UART | кадр, парність, швидкість, з'єднання TX/RX, протокол з контрольною сумою | [🎬](https://vim4all.github.io/video/micropython/06/) |
+| **07** | Шина I2C | START/STOP і ACK, резистори підтяжки, діагностика, мультиплексор, clock stretching | [🎬](https://vim4all.github.io/video/micropython/07/) |
+| **08** | Шина SPI | CS, MOSI/MISO, режими CPOL/CPHA, кілька пристроїв на шині, JEDEC ID | [🎬](https://vim4all.github.io/video/micropython/08/) |
+| **09** | Шина I2S та цифровий звук | BCK/WS/SD, DMA і буфери, формати вибірок, мікрофон | [🎬](https://vim4all.github.io/video/micropython/09/) |
+| **10** | RMT, OneWire, адресні світлодіоди, ємнісні дотики | DS18B20, RESET/PRESENCE, кодування біт WS2812, touch-піни | [🎬](https://vim4all.github.io/video/micropython/10/) |
+| **11** | Давачі DHT і зовнішні бібліотеки | протокол DHT, контрольна сума, встановлення драйверів, I2C-давачі | [🎬](https://vim4all.github.io/video/micropython/11/) |
+| **12** | SD-картки та зберігання даних | SPI і монтування, файлові системи, ротація логів | [🎬](https://vim4all.github.io/video/micropython/12/) |
+| **13** | Реальний час: RTC | вбудований RTC, DS3231, NTP, RTC-пам'ять під час сну | [🎬](https://vim4all.github.io/video/micropython/13/) |
+| **14** | Wi-Fi, мережа та WebREPL | STA і AP, HTTP, WebREPL, безпека, MQTT, вебсервер | [🎬](https://vim4all.github.io/video/micropython/14/) |
+| **15** | Прямий доступ до регістрів | machine.mem32, GPIO_OUT_REG, рівні абстракції, factory reset | [🎬](https://vim4all.github.io/video/micropython/15/) |
+| **16** | Асинхронне програмування (asyncio) | корутини, цикл подій, життєвий цикл задачі, gather і скасування | [🎬](https://vim4all.github.io/video/micropython/16/) |
+| **17** | Bluetooth Low Energy | GATT, сервіси й характеристики, notify, реклама, сканування | [🎬](https://vim4all.github.io/video/micropython/17/) |
+| **18** | Налагодження та надійність коду | traceback, ієрархія винятків, логування, WDT, assert | [🎬](https://vim4all.github.io/video/micropython/18/) |
+| **19** | Підсумки, глосарій і література | карта курсу, терміни, куди рухатись далі | [🎬](https://vim4all.github.io/video/micropython/18/) |
 
 ## 🧪 Лабораторні роботи
 
